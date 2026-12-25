@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 38 33% 97%;       /* Paper-white warm */
+    --foreground: 26 25% 15%;       /* Deep kraft ink */
+    --card: 0 0% 100%;              /* Crisp white spec panel */
+    --card-foreground: 26 25% 15%;
+    --primary: 217 78% 43%;         /* Industrial Blueprint Blue */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 36 32% 91%;        /* Light kraft tint */
+    --secondary-foreground: 28 34% 24%;
+    --muted: 36 24% 93%;
+    --muted-foreground: 28 14% 40%;
+    --accent: 31 37% 48%;           /* Kraft brown accent */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 34 22% 84%;
+    --input: 34 22% 80%;
+    --ring: 217 78% 43%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 26 18% 9%;
+    --foreground: 36 25% 93%;
+    --card: 26 16% 12%;
+    --card-foreground: 36 25% 93%;
+    --primary: 213 84% 58%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 28 18% 18%;
+    --secondary-foreground: 36 25% 88%;
+    --muted: 28 14% 17%;
+    --muted-foreground: 32 14% 66%;
+    --accent: 32 45% 54%;
+    --accent-foreground: 26 20% 10%;
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 28 14% 22%;
+    --input: 28 14% 26%;
+    --ring: 213 84% 58%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Signature Packaging Specification Panel & Die-Cut Job Card styling */
+.spec-panel {
+  @apply bg-card border border-border rounded-lg shadow-sm;
+}
+
+.diecut-card {
+  position: relative;
+  @apply bg-card border border-border rounded-lg transition-all duration-150;
+}
+
+.diecut-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12px;
+  right: 12px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, #8d6439 0%, #a97f4f 55%, #1d4ed8 55%, #1d4ed8 100%);
+  opacity: 0.9;
+}
+
+.kraft-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(141, 100, 57, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(141, 100, 57, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .kraft-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(196, 159, 113, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 159, 113, 0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-kraft-300 dark:bg-kraft-800 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-kraft-400 dark:bg-kraft-700;
+}
+
+/* Print styles for Invoice / Dispatch Challan / Job Cards / Reports */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .spec-panel,
+  .diecut-card {
+    box-shadow: none !important;
+    border-color: #d1d5db !important;
+    break-inside: avoid;
+  }
+}
+.print-only {
+  display: none;
+}
+
+/* Tabular numbers for industrial precision */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
